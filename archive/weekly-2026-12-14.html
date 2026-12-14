@@ -1,0 +1,527 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 官方周榜归档 · 2026-12-14</title>
+<meta name="color-scheme" content="light dark">
+<style>
+
+:root{
+  --c-bg:#e7edf5;--c-ink:#1f2733;--c-muted:#6b7686;--c-line:#e2e8f0;
+  --c-blue:#1d4ed8;--c-blue2:#3b82f6;--c-blue-dk:#1e40af;
+  --c-up:#dc2626;--c-down:#15803d;--c-amber:#b45309;--c-slate:#475569;--c-focus:#7c3aed;
+  --th-bg1:#2f5fd0;--th-bg2:#1e40af;--th-ink:#ffffff;--th-sub:#e8effc;--th-line:#1b3a94;
+  --card:#ffffff;--card-line:#e2e8f0;--row-alt:#f8fafd;--row-hover:#eef4ff;--desc-zh:#1f2937;
+  --chip:#eef4ff;--radius-card:14px;--radius-ctl:8px;
+  --fs-125:12.5px;--fs-115:11.5px;--fs-13:13px;--fs-12:12px;--fs-table:13.5px;--fs-th:12.5px;
+  --fs-tag:11px;--fs-sub:11px;--fs-note:12px;--fs-micro:10px;
+  --ui-scroll-thumb:rgba(59,130,246,.55);--ui-scroll-track:rgba(148,163,184,.16);
+}
+@media (prefers-color-scheme: dark){
+  :root{--c-bg:#0f1620;--c-ink:#e5eaf2;--c-muted:#93a0b4;--c-line:#243044;--c-slate:#9db0c8;
+    --card:#141c28;--card-line:#243044;--row-alt:#182232;--row-hover:#1d2a3d;--desc-zh:#dbe4f0;
+    --c-focus:#a78bfa}
+}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--c-blue2);outline-offset:2px;border-radius:6px
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--c-ink);background:var(--c-bg);margin:0;padding:24px;line-height:1.6}
+.doc{--bg2:#f8fafc;--line:#e5e7eb;--sub:#6b7280;--muted:#6b7686;max-width:1180px;margin:0 auto;background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:32px;box-shadow:0 2px 14px rgba(16,24,40,.07)}
+.doc h1{font-size:26px;margin:0 0 4px}
+.doc h2{font-size:19px;margin:30px 0 12px;padding-left:10px;border-left:4px solid var(--c-blue-dk);color:var(--c-blue-dk)}
+.meta{color:var(--c-muted);font-size:var(--fs-13);margin-bottom:14px}
+.note{background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:12px 16px;font-size:var(--fs-13);color:#475569;margin:14px 0}
+.note.warn{background:#fff7e8;border-color:#f3dca0;color:#8a6400}
+.note code{background:rgba(148,163,184,.18);padding:1px 5px;border-radius:4px;font-size:var(--fs-12)}
+a{color:var(--c-blue)}
+.tbl-scroll{overflow-x:auto;margin:14px 0 10px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--fs-table);background:var(--card);border:1px solid #dfe5ee;border-radius:10px;overflow:hidden}
+th,td{border-bottom:1px solid #eef2f7;padding:9px 12px;vertical-align:top;text-align:left;line-height:1.55}
+th{background:linear-gradient(180deg,var(--th-bg1),var(--th-bg2));color:var(--th-ink);font-weight:700;font-size:var(--fs-th);white-space:nowrap}
+tbody tr:nth-child(even) td{background:var(--row-alt)}
+tbody tr:hover td{background:var(--row-hover)}
+td:first-child{font-weight:600}
+.zh{color:var(--desc-zh)}
+details.orig{margin-top:3px}
+details.orig summary{font-size:var(--fs-micro);color:var(--c-muted);cursor:pointer;list-style:none;display:inline-block;padding:1px 6px;border:1px solid #e5e7eb;border-radius:5px;background:#f8fafc}
+details.orig summary::-webkit-details-marker{display:none}
+details.orig p{font-size:11px;color:#6b7280;margin:5px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:var(--fs-tag);padding:2px 9px;border-radius:4px;font-weight:600;white-space:nowrap}
+.up{color:var(--c-up)}.down{color:var(--c-down)}
+footer{max-width:1180px;margin:16px auto 0;text-align:center;color:var(--c-muted);font-size:var(--fs-12)}
+@media (prefers-color-scheme: dark){
+  .doc{--bg2:#182232;--line:#243044;--sub:#93a0b4}
+  .note{background:#182232;border-color:#243044;color:#93a0b4}
+  .note.warn{background:#2a2313;border-color:#5a471b;color:#e8c477}
+  th,td{border-bottom-color:#243044}
+  table{border-color:#243044}
+  details.orig summary{background:#1a2434;border-color:#2b3a4f;color:#93a0b4}
+}
+
+/* ---- 周榜板块 ---- */
+.weekly-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.weekly-chip{font-size:var(--fs-12);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--sub)}
+.weekly-chip b{color:var(--c-blue-dk)}
+.wk-h3{font-size:var(--fs-13);margin:20px 0 8px;color:var(--c-blue-dk);font-weight:800}
+.wk-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0}
+.wk-panel{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.wk-panel-t{font-size:var(--fs-13);font-weight:800;color:var(--c-blue-dk);margin:0 0 8px}
+.wk-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:var(--fs-12);cursor:pointer;user-select:none;color:var(--sub)}
+.wk-bar-l{width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk-bar-t{flex:1;background:var(--c-line);border-radius:5px;height:15px;overflow:hidden}
+.wk-bar-f{height:100%;border-radius:5px;min-width:14px;font-size:var(--fs-micro);color:#fff;text-align:center;line-height:15px;font-weight:700}
+.wk-bar-n{width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.wk-bar.filter-on{background:var(--chip);border-radius:6px}
+.wk-kpi{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.wk-kpi-v{font-size:21px;font-weight:800;color:var(--c-up);font-variant-numeric:tabular-nums}
+.wk-kpi-l{font-size:var(--fs-115);color:var(--muted,#6b7686)}
+.wk-overlap{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}
+.wk-ocol{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.wk-ocol h4{margin:0 0 7px;font-size:var(--fs-12);color:var(--c-slate)}
+.wk-ocol .n{font-weight:800;color:var(--c-blue-dk)}
+.wk-chips{display:flex;flex-wrap:wrap;gap:5px}
+.wk-chip2{font-size:var(--fs-micro);color:var(--c-blue);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:1px 7px;text-decoration:none;white-space:nowrap}
+.wk-chip2:hover{background:var(--c-blue);color:#fff}
+.wk-warn{background:#fff7e8;border-color:#f3dca0;color:#8a6400}
+.wk-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.wk-btn{font-size:var(--fs-115);color:var(--c-slate);background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:4px 11px;cursor:pointer}
+.wk-btn:hover{border-color:var(--c-blue)}
+.wk-btn.on{background:var(--c-blue);color:#fff;border-color:var(--c-blue)}
+.wk-hint{font-size:var(--fs-micro);color:var(--muted,#6b7686)}
+.wk-tbl td,.wk-tbl th{padding:8px 11px}
+.wk-tbl th[data-sort]{cursor:pointer;user-select:none}
+.wk-tbl th[aria-sort="ascending"]::after{content:" ▲";font-size:9px}
+.wk-tbl th[aria-sort="descending"]::after{content:" ▼";font-size:9px}
+.wk-tbl .c-desc{min-width:220px}
+.wk-tbl .c-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wk-tbl .c-lang{white-space:nowrap}
+.wk-tbl .c-rank{text-align:center;color:var(--c-slate);width:44px}
+.wk-tbl .c-repo a{color:var(--c-blue);text-decoration:none;font-weight:600}
+.wk-tbl .c-repo a:hover{text-decoration:underline}
+.wk-tbl .zh{color:var(--desc-zh)}
+.wk-tbl details.orig{margin-top:3px}
+.wk-tbl details.orig summary{font-size:var(--fs-micro);color:var(--c-muted);cursor:pointer;list-style:none;display:inline-block;padding:1px 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg2)}
+.wk-tbl details.orig summary::-webkit-details-marker{display:none}
+.wk-tbl details.orig p{font-size:11px;color:var(--sub);margin:5px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.wk-tbl .tag,.wk-card .tag{display:inline-block;font-size:var(--fs-tag);padding:2px 9px;border-radius:4px;font-weight:600;white-space:nowrap;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+.badge-focus{display:inline-flex;align-items:center;vertical-align:1px;margin-left:6px;font-size:var(--fs-micro);font-weight:700;color:#fff;background:linear-gradient(180deg,#a78bfa,#7c3aed);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.wk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:12px 0}
+.wk-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.wk-card-r{font-size:var(--fs-micro);color:var(--c-slate);margin-bottom:4px}
+.wk-card a.wk-card-t{font-size:var(--fs-13);font-weight:800;color:var(--c-blue);text-decoration:none}
+.wk-card a.wk-card-t:hover{text-decoration:underline}
+.wk-card-d{font-size:var(--fs-12);color:var(--desc-zh);margin:6px 0;line-height:1.5}
+.wk-card-m{display:flex;justify-content:space-between;font-size:var(--fs-micro);color:var(--c-slate);font-variant-numeric:tabular-nums}
+.wk-mini{font-size:var(--fs-12);width:100%;border-collapse:collapse}
+.wk-mini th,.wk-mini td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+.wk-mini th{color:var(--c-slate);font-weight:700}
+.wk-mini .up{color:var(--c-up)}.wk-mini .down{color:var(--c-down)}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:12px 0}
+.topic-card{background:var(--bg2);border:1px solid var(--card-line);border-radius:10px;padding:12px 14px}
+.topic-head{display:flex;justify-content:space-between;font-weight:700;color:var(--c-blue-dk);font-size:var(--fs-13)}
+.topic-insight{font-size:var(--fs-12);color:var(--c-muted);margin:6px 0}
+.topic-repos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.topic-chip{font-size:var(--fs-115);color:var(--c-blue);background:#eef4ff;border:1px solid #d5e3fb;border-radius:999px;padding:2px 9px;text-decoration:none;white-space:nowrap}
+.wk-archives{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.wk-archives a{font-size:var(--fs-125);color:var(--c-blue);text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.wk-archives a:hover{background:var(--c-blue);color:#fff;border-color:var(--c-blue)}
+.wk-current{background:var(--c-blue)!important;color:#fff!important;border-color:var(--c-blue)!important}
+[hidden]{display:none!important}
+@media (prefers-color-scheme: dark){
+  .weekly-chip,.wk-panel{background:#1b2a44;border-color:#2c4368;color:#9db0c8}
+  .wk-btn,.wk-archives a,.wk-chip2{background:#1b2a44;border-color:#2c4368;color:#8ab4ff}
+  .wk-ocol{background:#141c28;border-color:#243044}
+  .wk-tbl details.orig summary{background:#1a2434;border-color:#2b3a4f;color:#93a0b4}
+  .topic-card{background:#182232;border-color:#243044}
+  .topic-chip{background:#1b2a44;border-color:#2c4368;color:#8ab4ff}
+  .wk-card{background:#141c28;border-color:#243044}
+  .wk-warn{background:#2a2313;border-color:#5a471b;color:#e8c477}
+}
+</style>
+</head><body>
+<div class="doc">
+  <h1>GitHub 官方周榜 · 2026-12-14</h1>
+  <div class="meta">采集于 2026-12-14 13:47 · 口径：GitHub Trending 官方周榜（<code>?since=weekly</code>，近一周新增 Star） · 每日 21:45 同步 · 本页为该日归档快照，数据已内联冻结</div>
+  <div class="note"><a href="../index.html">← 返回最新日报</a> · <a href="../explore.html">跨期检索</a> · 各日归档：<div class="wk-archives"><a href="weekly-2026-11-15.html">2026-11-15</a><a href="weekly-2026-11-16.html">2026-11-16</a><a href="weekly-2026-11-17.html">2026-11-17</a><a href="weekly-2026-11-18.html">2026-11-18</a><a href="weekly-2026-11-19.html">2026-11-19</a><a href="weekly-2026-11-20.html">2026-11-20</a><a href="weekly-2026-11-21.html">2026-11-21</a><a href="weekly-2026-11-22.html">2026-11-22</a><a href="weekly-2026-11-23.html">2026-11-23</a><a href="weekly-2026-11-24.html">2026-11-24</a><a href="weekly-2026-11-25.html">2026-11-25</a><a href="weekly-2026-11-26.html">2026-11-26</a><a href="weekly-2026-11-27.html">2026-11-27</a><a href="weekly-2026-11-28.html">2026-11-28</a><a href="weekly-2026-11-29.html">2026-11-29</a><a href="weekly-2026-11-30.html">2026-11-30</a><a href="weekly-2026-12-01.html">2026-12-01</a><a href="weekly-2026-12-02.html">2026-12-02</a><a href="weekly-2026-12-03.html">2026-12-03</a><a href="weekly-2026-12-04.html">2026-12-04</a><a href="weekly-2026-12-05.html">2026-12-05</a><a href="weekly-2026-12-06.html">2026-12-06</a><a href="weekly-2026-12-08.html">2026-12-08</a><a href="weekly-2026-12-09.html">2026-12-09</a><a href="weekly-2026-12-10.html">2026-12-10</a><a href="weekly-2026-12-11.html">2026-12-11</a><a href="weekly-2026-12-12.html">2026-12-12</a><a href="weekly-2026-12-13.html">2026-12-13</a><a href="weekly-2026-12-14.html" class="wk-current">2026-12-14</a></div></div>
+  <div class="note">与上一期同步（2026-12-13）相比：<b>新上榜 2</b>、<b>跌出 2</b>。</div>
+  <div id="weekly-root"><div class="weekly-meta">
+    <span class="weekly-chip">数据日期 <b>2026-12-14</b></span>
+    <span class="weekly-chip">本周新增 Star 合计 <b>82,693</b></span>
+    <span class="weekly-chip">上榜 <b>15</b> 个仓库</span>
+    <span class="weekly-chip">中文简介 <b>14/15</b></span>
+    <span class="weekly-chip">话题聚类 <b>5</b> 类</span>
+    <span class="weekly-chip">关注命中 <b>12</b></span>
+  </div>
+  <div class="wk-grid2">
+    <div class="wk-panel"><div class="wk-panel-t">语言分布（点击过滤）</div><div class="wk-bar" data-lang="Python" role="button" tabindex="0" title="点击过滤榜单">
+      <div class="wk-bar-l" title="Python">Python</div>
+      <div class="wk-bar-t"><div class="wk-bar-f" style="width:47%;background:#3572A5;color:#ffffff">7</div></div>
+      <div class="wk-bar-n">47%</div></div><div class="wk-bar" data-lang="TypeScript" role="button" tabindex="0" title="点击过滤榜单">
+      <div class="wk-bar-l" title="TypeScript">TypeScript</div>
+      <div class="wk-bar-t"><div class="wk-bar-f" style="width:27%;background:#3178c6;color:#ffffff">4</div></div>
+      <div class="wk-bar-n">27%</div></div><div class="wk-bar" data-lang="C++" role="button" tabindex="0" title="点击过滤榜单">
+      <div class="wk-bar-l" title="C++">C++</div>
+      <div class="wk-bar-t"><div class="wk-bar-f" style="width:13%;background:#f34b7d;color:#ffffff">2</div></div>
+      <div class="wk-bar-n">13%</div></div><div class="wk-bar" data-lang="Rust" role="button" tabindex="0" title="点击过滤榜单">
+      <div class="wk-bar-l" title="Rust">Rust</div>
+      <div class="wk-bar-t"><div class="wk-bar-f" style="width:8%;background:#dea584;color:#1a2332">1</div></div>
+      <div class="wk-bar-n">7%</div></div><div class="wk-bar" data-lang="JavaScript" role="button" tabindex="0" title="点击过滤榜单">
+      <div class="wk-bar-l" title="JavaScript">JavaScript</div>
+      <div class="wk-bar-t"><div class="wk-bar-f" style="width:8%;background:#f1e05a;color:#1a2332">1</div></div>
+      <div class="wk-bar-n">7%</div></div></div>
+    <div class="wk-panel"><div class="wk-panel-t">Star 增量集中度</div><div class="wk-kpi">
+    <div><div class="wk-kpi-v">24%</div><div class="wk-kpi-l">榜首占本周新增<br><code>stablyai/orca</code> +19,830</div></div>
+    <div><div class="wk-kpi-v">46%</div><div class="wk-kpi-l">Top3 合计占比<br>合计新增 82,693</div></div>
+  </div></div>
+  </div>
+  <div class="wk-h3">周榜 × 日榜重合度</div>
+  
+  <div class="note">口径：以「最新一期日榜 Top 榜」与「本期官方周榜」按仓库名求交/差集。Jaccard = 交集 / 并集 = <b>8%</b>（周榜 15 席，日榜 12 席）。</div>
+  <div class="wk-overlap">
+    <div class="wk-ocol"><h4>两榜都在 <span class="n">2</span></h4><div class="wk-chips"><a class="wk-chip2" href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a><a class="wk-chip2" href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener">koala73/worldmonitor</a></div></div>
+    <div class="wk-ocol"><h4>仅周榜 <span class="n">13</span></h4><div class="wk-chips"><a class="wk-chip2" href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a><a class="wk-chip2" href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">langbot-app/LangBot</a><a class="wk-chip2" href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect</a><a class="wk-chip2" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a><a class="wk-chip2" href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">jesdga95/basalt</a><a class="wk-chip2" href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca</a><a class="wk-chip2" href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata</a><a class="wk-chip2" href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" rel="noopener">PurpleDoubleD/locally-uncensored</a><a class="wk-chip2" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a><a class="wk-chip2" href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a><a class="wk-chip2" href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener">andrewyng/openworker</a><a class="wk-chip2" href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsightai/hindsight</a><a class="wk-chip2" href="https://github.com/forcedotcom/sf-skills" target="_blank" rel="noopener">forcedotcom/sf-skills</a></div></div>
+    <div class="wk-ocol"><h4>仅日榜 <span class="n">10</span></h4><div class="wk-chips"><a class="wk-chip2" href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">DietrichGebert/ponytail</a><a class="wk-chip2" href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">cloudflare/security-audit-skill</a><a class="wk-chip2" href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" rel="noopener">twobirdsfly/Hentai-Park</a><a class="wk-chip2" href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener">KeygraphHQ/shannon</a><a class="wk-chip2" href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">AlexsJones/llmfit</a><a class="wk-chip2" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">NousResearch/hermes-agent</a><a class="wk-chip2" href="https://github.com/shiyu-coder/Kronos" target="_blank" rel="noopener">shiyu-coder/Kronos</a><a class="wk-chip2" href="https://github.com/MervinPraison/PraisonAI" target="_blank" rel="noopener">MervinPraison/PraisonAI</a><a class="wk-chip2" href="https://github.com/antoniaci/blackbird" target="_blank" rel="noopener">antoniaci/blackbird</a><a class="wk-chip2" href="https://github.com/abhinavxd/libredesk" target="_blank" rel="noopener">abhinavxd/libredesk</a></div></div>
+  </div>
+  <div class="wk-toolbar">
+    <span class="wk-h3" style="margin:0">本周榜单 Top 15</span>
+    <button class="wk-btn on" data-view="table" type="button">表格</button>
+    <button class="wk-btn" data-view="card" type="button">卡片</button>
+    <span class="wk-hint">点表头排序 · 点语言条过滤 · 两种视图共用同一筛选</span>
+  </div>
+  <div id="wk-table-view"><div class="tbl-scroll"><table class="wk-tbl">
+    <thead><tr>
+      <th style="width:44px" data-sort="num">排名</th><th style="width:200px" data-sort="text">仓库</th><th data-sort="text">简介</th>
+      <th style="width:104px" data-sort="text">语言</th><th style="width:92px" data-sort="num">Star 总数</th><th style="width:96px" data-sort="num">本周新增</th>
+    </tr></thead><tbody><tr data-lang="Rust">
+      <td class="c-rank">1</td>
+      <td class="c-repo"><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span></td>
+      <td class="c-desc"><span class="zh">开源推理引擎，可将模型分布到 GPU、RAM 和 SSD 上运行，支持 Apple Silicon、NVIDIA、AMD、Intel 以及 CPU。</span><details class="orig"><summary>原文</summary><p>Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#dea584;color:#1a2332">Rust</span></td>
+      <td class="c-num" data-v="19376">19,376</td>
+      <td class="c-num" data-v="8800"><b>8,800</b></td>
+    </tr>
+<tr data-lang="JavaScript">
+      <td class="c-rank">2</td>
+      <td class="c-repo"><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span></td>
+      <td class="c-desc"><span class="zh">免费、本地的插件，让工具输出不进入 coding agent 的上下文窗口。采用 Sandbox 与 SQLite FTS5 搜索，上下文中的字节量减少 99%。兼容 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 及另外 4 个 agent。零遥测。</span><details class="orig"><summary>原文</summary><p>Free, local plugin that keeps tool output out of your coding agent&#39;s context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#f1e05a;color:#1a2332">JavaScript</span></td>
+      <td class="c-num" data-v="39944">39,944</td>
+      <td class="c-num" data-v="3596"><b>3,596</b></td>
+    </tr>
+<tr data-lang="Python">
+      <td class="c-rank">3</td>
+      <td class="c-repo"><a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">langbot-app/LangBot</a><span class="badge-focus" title="命中关注领域：AI / 智能体、开发工具 / 框架">关注</span></td>
+      <td class="c-desc"><span class="zh">在聊天中工作的 AI Agent - 让 AI 在对话里干活 / 工作流、Agent、知识库、插件 / 适用于 Discord / Slack / LINE / Telegram / WeChat（企业微信，企微智能机器人，公众号）/ 飞书 / 钉钉 / QQ / WhatsApp / Matrix，例如已集成 ChatGPT（GPT）、DeepSeek、Dify、n8n、Langflow、Coze、Claude、Gemini、GLM、Ollama、SiliconFlow、Kimi、openclaw / hermes agent、Multica</span><details class="orig"><summary>原文</summary><p>AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></td>
+      <td class="c-num" data-v="24663">24,663</td>
+      <td class="c-num" data-v="4981"><b>4,981</b></td>
+    </tr>
+<tr data-lang="Python">
+      <td class="c-rank">4</td>
+      <td class="c-repo"><a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span></td>
+      <td class="c-desc"><span class="zh">Agent 技能：将任意流程、想法或问题设计成 ICM 工作区（以文件夹结构作为 agent 架构），或把已有文件夹重构为 ICM 工作区。</span><details class="orig"><summary>原文</summary><p>Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></td>
+      <td class="c-num" data-v="12193">12,193</td>
+      <td class="c-num" data-v="5251"><b>5,251</b></td>
+    </tr>
+<tr data-lang="Python">
+      <td class="c-rank">5</td>
+      <td class="c-repo"><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span></td>
+      <td class="c-desc"><span class="zh">面向红队的自主黑客智能体</span><details class="orig"><summary>原文</summary><p>Autonomous Hacking Agent for Red Team</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></td>
+      <td class="c-num" data-v="13094">13,094</td>
+      <td class="c-num" data-v="3924"><b>3,924</b></td>
+    </tr>
+<tr data-lang="C++">
+      <td class="c-rank">6</td>
+      <td class="c-repo"><a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">jesdga95/basalt</a></td>
+      <td class="c-desc"><span class="zh">针对 NVIDIA Blackwell 优化的本地推理引擎</span><details class="orig"><summary>原文</summary><p>Local inference engine optimized for NVIDIA Blackwell</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#f34b7d;color:#ffffff">C++</span></td>
+      <td class="c-num" data-v="6989">6,989</td>
+      <td class="c-num" data-v="3397"><b>3,397</b></td>
+    </tr>
+<tr data-lang="TypeScript">
+      <td class="c-rank">7</td>
+      <td class="c-repo"><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener">koala73/worldmonitor</a><span class="badge-focus" title="命中关注领域：AI / 智能体、数据 / 金融">关注</span></td>
+      <td class="c-desc"><span class="zh">开源的实时全球情报仪表盘、REST API 与 MCP 服务器——实时呈现地缘政治、冲突、航运咽喉要道、市场及国家风险。</span><details class="orig"><summary>原文</summary><p>Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#3178c6;color:#ffffff">TypeScript</span></td>
+      <td class="c-num" data-v="94649">94,649</td>
+      <td class="c-num" data-v="2340"><b>2,340</b></td>
+    </tr>
+<tr data-lang="TypeScript">
+      <td class="c-rank">8</td>
+      <td class="c-repo"><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span></td>
+      <td class="c-desc"><span class="zh">让你使用自己的订阅运行一组 bots（如 Claude Code、Grok、Agy、Codex），支持桌面端、移动端和远程运行时。</span><details class="orig"><summary>原文</summary><p>Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#3178c6;color:#ffffff">TypeScript</span></td>
+      <td class="c-num" data-v="182030">182,030</td>
+      <td class="c-num" data-v="19830"><b>19,830</b></td>
+    </tr>
+<tr data-lang="C++">
+      <td class="c-rank">9</td>
+      <td class="c-repo"><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span></td>
+      <td class="c-desc"><span class="zh">在任意消费级硬件上运行大型 AI 模型：支持 Windows、Linux、Mac 一键安装，并支持 Intel、AMD、Nvidia 和 Apple 硬件。</span><details class="orig"><summary>原文</summary><p>Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#f34b7d;color:#ffffff">C++</span></td>
+      <td class="c-num" data-v="63165">63,165</td>
+      <td class="c-num" data-v="9653"><b>9,653</b></td>
+    </tr>
+<tr data-lang="TypeScript">
+      <td class="c-rank">10</td>
+      <td class="c-repo"><a href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" rel="noopener">PurpleDoubleD/locally-uncensored</a><span class="badge-focus" title="命中关注领域：AI / 智能体、基础设施 / 系统">关注</span></td>
+      <td class="c-desc"><span class="zh">面向桌面的一体化本地 AI 工作室：聊天、图像与视频生成以及 coding agent 集于一身，是一个免费、开源应用。支持 Windows 与 Linux，无需 Docker、终端或云端。</span><details class="orig"><summary>原文</summary><p>The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#3178c6;color:#ffffff">TypeScript</span></td>
+      <td class="c-num" data-v="8910">8,910</td>
+      <td class="c-num" data-v="3362"><b>3,362</b></td>
+    </tr>
+<tr data-lang="TypeScript">
+      <td class="c-rank">11</td>
+      <td class="c-repo"><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a></td>
+      <td class="c-desc"><span class="zh">生成式 UI 的开放标准</span><details class="orig"><summary>原文</summary><p>The Open Standard for Generative UI</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#3178c6;color:#ffffff">TypeScript</span></td>
+      <td class="c-num" data-v="23591">23,591</td>
+      <td class="c-num" data-v="4643"><b>4,643</b></td>
+    </tr>
+<tr data-lang="Python">
+      <td class="c-rank">12</td>
+      <td class="c-repo"><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span></td>
+      <td class="c-desc"><span class="zh">本地 UI，用于运行与训练 LLM 和扩散模型，支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。</span><details class="orig"><summary>原文</summary><p>Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></td>
+      <td class="c-num" data-v="83968">83,968</td>
+      <td class="c-num" data-v="2418"><b>2,418</b></td>
+    </tr>
+<tr data-lang="Python">
+      <td class="c-rank">13</td>
+      <td class="c-repo"><a href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener">andrewyng/openworker</a></td>
+      <td class="c-desc">（无描述）</td>
+      <td class="c-lang"><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></td>
+      <td class="c-num" data-v="23532">23,532</td>
+      <td class="c-num" data-v="2385"><b>2,385</b></td>
+    </tr>
+<tr data-lang="Python">
+      <td class="c-rank">14</td>
+      <td class="c-repo"><a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsightai/hindsight</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span></td>
+      <td class="c-desc"><span class="zh">Hindsight：会学习的 Agent 记忆</span><details class="orig"><summary>原文</summary><p>Hindsight: Agent Memory That Learns</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></td>
+      <td class="c-num" data-v="72943">72,943</td>
+      <td class="c-num" data-v="7709"><b>7,709</b></td>
+    </tr>
+<tr data-lang="Python">
+      <td class="c-rank">15</td>
+      <td class="c-repo"><a href="https://github.com/forcedotcom/sf-skills" target="_blank" rel="noopener">forcedotcom/sf-skills</a><span class="badge-focus" title="命中关注领域：AI / 智能体、开发工具 / 框架">关注</span></td>
+      <td class="c-desc"><span class="zh">Salesforce 精选的用于构建应用的 Agent 技能合集。已针对 Agentforce Vibes 优化，与所有 AI 工具兼容。</span><details class="orig"><summary>原文</summary><p>Salesforce&#39;s curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.</p></details></td>
+      <td class="c-lang"><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></td>
+      <td class="c-num" data-v="1618">1,618</td>
+      <td class="c-num" data-v="404"><b>404</b></td>
+    </tr></tbody></table></div></div>
+  <div id="wk-card-view" hidden><div class="wk-cards"><div class="wk-card" data-lang="Rust">
+    <div class="wk-card-r">#1 · 本周新增 <b>8,800</b></div>
+    <a class="wk-card-t" href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span>
+    <div class="wk-card-d">开源推理引擎，可将模型分布到 GPU、RAM 和 SSD 上运行，支持 Apple Silicon、NVIDIA、AMD、Intel 以及 CPU。</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#dea584;color:#1a2332">Rust</span></span><span>★ 19,376</span></div>
+  </div><div class="wk-card" data-lang="JavaScript">
+    <div class="wk-card-r">#2 · 本周新增 <b>3,596</b></div>
+    <a class="wk-card-t" href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span>
+    <div class="wk-card-d">免费、本地的插件，让工具输出不进入 coding agent 的上下文窗口。采用 Sandbox 与 SQLite FTS5 搜索，上下文中的字节量减少 99%。兼容 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 及另外 4 个 agent。零遥测。</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#f1e05a;color:#1a2332">JavaScript</span></span><span>★ 39,944</span></div>
+  </div><div class="wk-card" data-lang="Python">
+    <div class="wk-card-r">#3 · 本周新增 <b>4,981</b></div>
+    <a class="wk-card-t" href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">langbot-app/LangBot</a><span class="badge-focus" title="命中关注领域：AI / 智能体、开发工具 / 框架">关注</span>
+    <div class="wk-card-d">在聊天中工作的 AI Agent - 让 AI 在对话里干活 / 工作流、Agent、知识库、插件 / 适用于 Discord / Slack / LINE / Telegram / WeChat（企业微信，企微智能机器人，公众号）/ 飞书 / 钉钉 / QQ / WhatsApp / Matrix，例如已集成 ChatGPT（GPT）、DeepSeek、Dify、n8n、Langflow、Coze、Claude、Gemini、GLM、Ollama、SiliconFlow、Kimi、openclaw / hermes agent、Multica</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></span><span>★ 24,663</span></div>
+  </div><div class="wk-card" data-lang="Python">
+    <div class="wk-card-r">#4 · 本周新增 <b>5,251</b></div>
+    <a class="wk-card-t" href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span>
+    <div class="wk-card-d">Agent 技能：将任意流程、想法或问题设计成 ICM 工作区（以文件夹结构作为 agent 架构），或把已有文件夹重构为 ICM 工作区。</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></span><span>★ 12,193</span></div>
+  </div><div class="wk-card" data-lang="Python">
+    <div class="wk-card-r">#5 · 本周新增 <b>3,924</b></div>
+    <a class="wk-card-t" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span>
+    <div class="wk-card-d">面向红队的自主黑客智能体</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></span><span>★ 13,094</span></div>
+  </div><div class="wk-card" data-lang="C++">
+    <div class="wk-card-r">#6 · 本周新增 <b>3,397</b></div>
+    <a class="wk-card-t" href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">jesdga95/basalt</a>
+    <div class="wk-card-d">针对 NVIDIA Blackwell 优化的本地推理引擎</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#f34b7d;color:#ffffff">C++</span></span><span>★ 6,989</span></div>
+  </div><div class="wk-card" data-lang="TypeScript">
+    <div class="wk-card-r">#7 · 本周新增 <b>2,340</b></div>
+    <a class="wk-card-t" href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener">koala73/worldmonitor</a><span class="badge-focus" title="命中关注领域：AI / 智能体、数据 / 金融">关注</span>
+    <div class="wk-card-d">开源的实时全球情报仪表盘、REST API 与 MCP 服务器——实时呈现地缘政治、冲突、航运咽喉要道、市场及国家风险。</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#3178c6;color:#ffffff">TypeScript</span></span><span>★ 94,649</span></div>
+  </div><div class="wk-card" data-lang="TypeScript">
+    <div class="wk-card-r">#8 · 本周新增 <b>19,830</b></div>
+    <a class="wk-card-t" href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span>
+    <div class="wk-card-d">让你使用自己的订阅运行一组 bots（如 Claude Code、Grok、Agy、Codex），支持桌面端、移动端和远程运行时。</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#3178c6;color:#ffffff">TypeScript</span></span><span>★ 182,030</span></div>
+  </div><div class="wk-card" data-lang="C++">
+    <div class="wk-card-r">#9 · 本周新增 <b>9,653</b></div>
+    <a class="wk-card-t" href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span>
+    <div class="wk-card-d">在任意消费级硬件上运行大型 AI 模型：支持 Windows、Linux、Mac 一键安装，并支持 Intel、AMD、Nvidia 和 Apple 硬件。</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#f34b7d;color:#ffffff">C++</span></span><span>★ 63,165</span></div>
+  </div><div class="wk-card" data-lang="TypeScript">
+    <div class="wk-card-r">#10 · 本周新增 <b>3,362</b></div>
+    <a class="wk-card-t" href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" rel="noopener">PurpleDoubleD/locally-uncensored</a><span class="badge-focus" title="命中关注领域：AI / 智能体、基础设施 / 系统">关注</span>
+    <div class="wk-card-d">面向桌面的一体化本地 AI 工作室：聊天、图像与视频生成以及 coding agent 集于一身，是一个免费、开源应用。支持 Windows 与 Linux，无需 Docker、终端或云端。</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#3178c6;color:#ffffff">TypeScript</span></span><span>★ 8,910</span></div>
+  </div><div class="wk-card" data-lang="TypeScript">
+    <div class="wk-card-r">#11 · 本周新增 <b>4,643</b></div>
+    <a class="wk-card-t" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a>
+    <div class="wk-card-d">生成式 UI 的开放标准</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#3178c6;color:#ffffff">TypeScript</span></span><span>★ 23,591</span></div>
+  </div><div class="wk-card" data-lang="Python">
+    <div class="wk-card-r">#12 · 本周新增 <b>2,418</b></div>
+    <a class="wk-card-t" href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span>
+    <div class="wk-card-d">本地 UI，用于运行与训练 LLM 和扩散模型，支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></span><span>★ 83,968</span></div>
+  </div><div class="wk-card" data-lang="Python">
+    <div class="wk-card-r">#13 · 本周新增 <b>2,385</b></div>
+    <a class="wk-card-t" href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener">andrewyng/openworker</a>
+    <div class="wk-card-d">（无描述）</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></span><span>★ 23,532</span></div>
+  </div><div class="wk-card" data-lang="Python">
+    <div class="wk-card-r">#14 · 本周新增 <b>7,709</b></div>
+    <a class="wk-card-t" href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsightai/hindsight</a><span class="badge-focus" title="命中关注领域：AI / 智能体">关注</span>
+    <div class="wk-card-d">Hindsight：会学习的 Agent 记忆</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></span><span>★ 72,943</span></div>
+  </div><div class="wk-card" data-lang="Python">
+    <div class="wk-card-r">#15 · 本周新增 <b>404</b></div>
+    <a class="wk-card-t" href="https://github.com/forcedotcom/sf-skills" target="_blank" rel="noopener">forcedotcom/sf-skills</a><span class="badge-focus" title="命中关注领域：AI / 智能体、开发工具 / 框架">关注</span>
+    <div class="wk-card-d">Salesforce 精选的用于构建应用的 Agent 技能合集。已针对 Agentforce Vibes 优化，与所有 AI 工具兼容。</div>
+    <div class="wk-card-m"><span><span class="tag" style="background:#3572A5;color:#ffffff">Python</span></span><span>★ 1,618</span></div>
+  </div></div></div>
+  <div class="wk-h3">两期对比明细</div>
+  <div class="note">与上一期同步（<b>2026-12-13</b>）相比：<b>新上榜 2</b>、<b>跌出 2</b>、<b>排名变动 11</b>。</div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <div style="flex:1;min-width:230px">
+    <div class="wk-panel-t">新上榜 <span class="n">2</span></div>
+    <table class="wk-mini"><thead><tr><th>仓库</th><th>语言</th><th>备注</th></tr></thead>
+    <tbody><tr><td><a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsightai/hindsight</a></td>
+    <td>Python</td><td>#14 · 新增 7,709</td></tr><tr><td><a href="https://github.com/forcedotcom/sf-skills" target="_blank" rel="noopener">forcedotcom/sf-skills</a></td>
+    <td>Python</td><td>#15 · 新增 404</td></tr></tbody></table></div>
+    <div style="flex:1;min-width:230px">
+    <div class="wk-panel-t">跌出 <span class="n">2</span></div>
+    <table class="wk-mini"><thead><tr><th>仓库</th><th>语言</th><th>备注</th></tr></thead>
+    <tbody><tr><td><a href="https://github.com/Infisical/infisical" target="_blank" rel="noopener">Infisical/infisical</a></td>
+    <td>TypeScript</td><td>上期 #13</td></tr><tr><td><a href="https://github.com/jackwener/OpenCLI" target="_blank" rel="noopener">jackwener/OpenCLI</a></td>
+    <td>JavaScript</td><td>上期 #15</td></tr></tbody></table></div>
+    <div style="flex:1;min-width:230px">
+    <div class="wk-panel-t">排名变动 <span class="n">11</span></div>
+    <table class="wk-mini"><thead><tr><th>仓库</th><th>语言</th><th>备注</th></tr></thead>
+    <tbody><tr><td><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a></td>
+    <td>JavaScript</td><td><span class="up">▲ 2 位（#4 → #2）</span></td></tr><tr><td><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener">koala73/worldmonitor</a></td>
+    <td>TypeScript</td><td><span class="up">▲ 2 位（#9 → #7）</span></td></tr><tr><td><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca</a></td>
+    <td>TypeScript</td><td><span class="up">▲ 2 位（#10 → #8）</span></td></tr><tr><td><a href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" rel="noopener">PurpleDoubleD/locally-uncensored</a></td>
+    <td>TypeScript</td><td><span class="up">▲ 2 位（#12 → #10）</span></td></tr><tr><td><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a></td>
+    <td>Python</td><td><span class="up">▲ 2 位（#14 → #12）</span></td></tr><tr><td><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></td>
+    <td>Python</td><td><span class="up">▲ 1 位（#6 → #5）</span></td></tr><tr><td><a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">jesdga95/basalt</a></td>
+    <td>C++</td><td><span class="down">▼ 1 位（#5 → #6）</span></td></tr><tr><td><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata</a></td>
+    <td>C++</td><td><span class="down">▼ 1 位（#8 → #9）</span></td></tr><tr><td><a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect</a></td>
+    <td>Python</td><td><span class="down">▼ 2 位（#2 → #4）</span></td></tr><tr><td><a href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener">andrewyng/openworker</a></td>
+    <td>Python</td><td><span class="down">▼ 2 位（#11 → #13）</span></td></tr><tr><td><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a></td>
+    <td>TypeScript</td><td><span class="down">▼ 4 位（#7 → #11）</span></td></tr></tbody></table></div>
+  </div>
+  <div class="wk-h3">话题聚类</div>
+  <div class="topic-grid"><div class="topic-card">
+      <div class="topic-head"><span>本地推理引擎与模型部署</span><span>4 席</span></div>
+      <div class="topic-insight">magnitude、basalt、Strata 与 unsloth 均指向在消费级硬件上本地运行或训练模型，强调把 GPU、RAM、SSD 或 Blackwell 等本地资源用起来。</div>
+      <div class="topic-repos"><a class="topic-chip" href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a><a class="topic-chip" href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">jesdga95/basalt</a><a class="topic-chip" href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata</a><a class="topic-chip" href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a></div>
+    </div><div class="topic-card">
+      <div class="topic-head"><span>Agent 记忆、技能与上下文管理</span><span>4 席</span></div>
+      <div class="topic-insight">context-mode、icm-architect、hindsight 与 sf-skills 集中解决 Agent 的上下文占用、技能组织与长期记忆问题，反映 Agent 工具链向记忆与技能层延伸。</div>
+      <div class="topic-repos"><a class="topic-chip" href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a><a class="topic-chip" href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect</a><a class="topic-chip" href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsightai/hindsight</a><a class="topic-chip" href="https://github.com/forcedotcom/sf-skills" target="_blank" rel="noopener">forcedotcom/sf-skills</a></div>
+    </div><div class="topic-card">
+      <div class="topic-head"><span>多 Agent 编排与聊天入口</span><span>3 席</span></div>
+      <div class="topic-insight">orca 以自有订阅组建机器人舰队，LangBot 把 Agent 接入多种聊天平台，Decepticon 则把自主 Agent 用于红队场景，三者展示 Agent 的编排与接入形态。</div>
+      <div class="topic-repos"><a class="topic-chip" href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca</a><a class="topic-chip" href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">langbot-app/LangBot</a><a class="topic-chip" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></div>
+    </div><div class="topic-card">
+      <div class="topic-head"><span>实时情报与生成式界面</span><span>2 席</span></div>
+      <div class="topic-insight">worldmonitor 提供实时全球情报仪表盘与 MCP 服务，openui 定义生成式 UI 的开放标准，均面向实时信息呈现与界面生成。</div>
+      <div class="topic-repos"><a class="topic-chip" href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener">koala73/worldmonitor</a><a class="topic-chip" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a></div>
+    </div><div class="topic-card">
+      <div class="topic-head"><span>本地 AI 工作室</span><span>1 席</span></div>
+      <div class="topic-insight">locally-uncensored 把聊天、图像与视频生成和编程 Agent 打包为桌面端本地 AI 工作室，与本地推理类项目共同指向本地优先的 AI 桌面应用。</div>
+      <div class="topic-repos"><a class="topic-chip" href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" rel="noopener">PurpleDoubleD/locally-uncensored</a></div>
+    </div></div><div class="note">未归类：andrewyng/openworker</div></div>
+  <h2>数据说明</h2>
+  <div class="note">
+    <b>数据源：</b>GitHub Trending 官方周榜，公开页面抓取、无需认证。<br>
+    <b>抓取策略：</b>单页请求，超时 45s，失败按 3s/8s/15s 退避重试 4 次；解析行数 &lt;5 视为失败。<br>
+    <b>同步节奏：</b>每日 21:45 抓取当日官方周榜（近一周滚动窗口），归档按日只增不删。<br>
+    <b>重合度口径：</b>以本地最新一期日榜快照为基准求交/差集；基准日期滞后时显式告警，不推断同期性。<br>
+    <b>简介翻译：</b>已由 AI 翻译为中文，覆盖 14/15 条；点「原文」展开英文原文。<br>
+    <b>话题聚类：</b>按简介语义由 AI 生成（非 GitHub 官方分类），仅作风向参考。<br>
+    <b>完整性纪律：</b>数据源未到位时以「待核实」占位，<b>禁止编造任何数据</b>；样本不足不推断填充。<br>
+  </div>
+</div>
+<footer>GitHub 官方周榜归档 · 2026-12-14 · 数据版权归 GitHub 及各仓库作者所有</footer>
+<script>window.__WEEKLY_DATA__={"ok":true,"placeholder":false,"date":"2026-12-14","fetchedAt":"2026-12-14 13:47","period":"weekly","sourceLabel":"GitHub Trending 官方周榜","rows":[{"rank":1,"repo":"magnitudedev/magnitude","url":"https://github.com/magnitudedev/magnitude","desc":"Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.","lang":"Rust","stars":19376,"forks":1634,"periodStars":8800,"periodUnit":"this week","zh":"开源推理引擎，可将模型分布到 GPU、RAM 和 SSD 上运行，支持 Apple Silicon、NVIDIA、AMD、Intel 以及 CPU。","langBg":"#dea584","langFg":"#1a2332","focus":["AI / 智能体"]},{"rank":2,"repo":"mksglu/context-mode","url":"https://github.com/mksglu/context-mode","desc":"Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.","lang":"JavaScript","stars":39944,"forks":2828,"periodStars":3596,"periodUnit":"this week","zh":"免费、本地的插件，让工具输出不进入 coding agent 的上下文窗口。采用 Sandbox 与 SQLite FTS5 搜索，上下文中的字节量减少 99%。兼容 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 及另外 4 个 agent。零遥测。","langBg":"#f1e05a","langFg":"#1a2332","focus":["AI / 智能体"]},{"rank":3,"repo":"langbot-app/LangBot","url":"https://github.com/langbot-app/LangBot","desc":"AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica","lang":"Python","stars":24663,"forks":2563,"periodStars":4981,"periodUnit":"this week","zh":"在聊天中工作的 AI Agent - 让 AI 在对话里干活 / 工作流、Agent、知识库、插件 / 适用于 Discord / Slack / LINE / Telegram / WeChat（企业微信，企微智能机器人，公众号）/ 飞书 / 钉钉 / QQ / WhatsApp / Matrix，例如已集成 ChatGPT（GPT）、DeepSeek、Dify、n8n、Langflow、Coze、Claude、Gemini、GLM、Ollama、SiliconFlow、Kimi、openclaw / hermes agent、Multica","langBg":"#3572A5","langFg":"#ffffff","focus":["AI / 智能体","开发工具 / 框架"]},{"rank":4,"repo":"RinDig/icm-architect","url":"https://github.com/RinDig/icm-architect","desc":"Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one","lang":"Python","stars":12193,"forks":1045,"periodStars":5251,"periodUnit":"this week","zh":"Agent 技能：将任意流程、想法或问题设计成 ICM 工作区（以文件夹结构作为 agent 架构），或把已有文件夹重构为 ICM 工作区。","langBg":"#3572A5","langFg":"#ffffff","focus":["AI / 智能体"]},{"rank":5,"repo":"BitterSecurity/Decepticon","url":"https://github.com/BitterSecurity/Decepticon","desc":"Autonomous Hacking Agent for Red Team","lang":"Python","stars":13094,"forks":2334,"periodStars":3924,"periodUnit":"this week","zh":"面向红队的自主黑客智能体","langBg":"#3572A5","langFg":"#ffffff","focus":["AI / 智能体"]},{"rank":6,"repo":"jesdga95/basalt","url":"https://github.com/jesdga95/basalt","desc":"Local inference engine optimized for NVIDIA Blackwell","lang":"C++","stars":6989,"forks":1170,"periodStars":3397,"periodUnit":"this week","zh":"针对 NVIDIA Blackwell 优化的本地推理引擎","langBg":"#f34b7d","langFg":"#ffffff","focus":null},{"rank":7,"repo":"koala73/worldmonitor","url":"https://github.com/koala73/worldmonitor","desc":"Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.","lang":"TypeScript","stars":94649,"forks":15015,"periodStars":2340,"periodUnit":"this week","zh":"开源的实时全球情报仪表盘、REST API 与 MCP 服务器——实时呈现地缘政治、冲突、航运咽喉要道、市场及国家风险。","langBg":"#3178c6","langFg":"#ffffff","focus":["AI / 智能体","数据 / 金融"]},{"rank":8,"repo":"stablyai/orca","url":"https://github.com/stablyai/orca","desc":"Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.","lang":"TypeScript","stars":182030,"forks":11731,"periodStars":19830,"periodUnit":"this week","zh":"让你使用自己的订阅运行一组 bots（如 Claude Code、Grok、Agy、Codex），支持桌面端、移动端和远程运行时。","langBg":"#3178c6","langFg":"#ffffff","focus":["AI / 智能体"]},{"rank":9,"repo":"Niko1221/Strata","url":"https://github.com/Niko1221/Strata","desc":"Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.","lang":"C++","stars":63165,"forks":7086,"periodStars":9653,"periodUnit":"this week","zh":"在任意消费级硬件上运行大型 AI 模型：支持 Windows、Linux、Mac 一键安装，并支持 Intel、AMD、Nvidia 和 Apple 硬件。","langBg":"#f34b7d","langFg":"#ffffff","focus":["AI / 智能体"]},{"rank":10,"repo":"PurpleDoubleD/locally-uncensored","url":"https://github.com/PurpleDoubleD/locally-uncensored","desc":"The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.","lang":"TypeScript","stars":8910,"forks":1208,"periodStars":3362,"periodUnit":"this week","zh":"面向桌面的一体化本地 AI 工作室：聊天、图像与视频生成以及 coding agent 集于一身，是一个免费、开源应用。支持 Windows 与 Linux，无需 Docker、终端或云端。","langBg":"#3178c6","langFg":"#ffffff","focus":["AI / 智能体","基础设施 / 系统"]},{"rank":11,"repo":"thesysdev/openui","url":"https://github.com/thesysdev/openui","desc":"The Open Standard for Generative UI","lang":"TypeScript","stars":23591,"forks":1645,"periodStars":4643,"periodUnit":"this week","zh":"生成式 UI 的开放标准","langBg":"#3178c6","langFg":"#ffffff","focus":null},{"rank":12,"repo":"unslothai/unsloth","url":"https://github.com/unslothai/unsloth","desc":"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.","lang":"Python","stars":83968,"forks":7939,"periodStars":2418,"periodUnit":"this week","zh":"本地 UI，用于运行与训练 LLM 和扩散模型，支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。","langBg":"#3572A5","langFg":"#ffffff","focus":["AI / 智能体"]},{"rank":13,"repo":"andrewyng/openworker","url":"https://github.com/andrewyng/openworker","desc":"（无描述）","lang":"Python","stars":23532,"forks":3391,"periodStars":2385,"periodUnit":"this week","zh":null,"langBg":"#3572A5","langFg":"#ffffff","focus":null},{"rank":14,"repo":"hindsightai/hindsight","url":"https://github.com/hindsightai/hindsight","desc":"Hindsight: Agent Memory That Learns","lang":"Python","stars":72943,"forks":9161,"periodStars":7709,"periodUnit":"this week","zh":"Hindsight：会学习的 Agent 记忆","langBg":"#3572A5","langFg":"#ffffff","focus":["AI / 智能体"]},{"rank":15,"repo":"forcedotcom/sf-skills","url":"https://github.com/forcedotcom/sf-skills","desc":"Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.","lang":"Python","stars":1618,"forks":568,"periodStars":404,"periodUnit":"this week","zh":"Salesforce 精选的用于构建应用的 Agent 技能合集。已针对 Agentforce Vibes 优化，与所有 AI 工具兼容。","langBg":"#3572A5","langFg":"#ffffff","focus":["AI / 智能体","开发工具 / 框架"]}],"topics":{"categories":[{"name":"本地推理引擎与模型部署","insight":"magnitude、basalt、Strata 与 unsloth 均指向在消费级硬件上本地运行或训练模型，强调把 GPU、RAM、SSD 或 Blackwell 等本地资源用起来。","repos":["magnitudedev/magnitude","jesdga95/basalt","Niko1221/Strata","unslothai/unsloth"]},{"name":"Agent 记忆、技能与上下文管理","insight":"context-mode、icm-architect、hindsight 与 sf-skills 集中解决 Agent 的上下文占用、技能组织与长期记忆问题，反映 Agent 工具链向记忆与技能层延伸。","repos":["mksglu/context-mode","RinDig/icm-architect","hindsightai/hindsight","forcedotcom/sf-skills"]},{"name":"多 Agent 编排与聊天入口","insight":"orca 以自有订阅组建机器人舰队，LangBot 把 Agent 接入多种聊天平台，Decepticon 则把自主 Agent 用于红队场景，三者展示 Agent 的编排与接入形态。","repos":["stablyai/orca","langbot-app/LangBot","BitterSecurity/Decepticon"]},{"name":"实时情报与生成式界面","insight":"worldmonitor 提供实时全球情报仪表盘与 MCP 服务，openui 定义生成式 UI 的开放标准，均面向实时信息呈现与界面生成。","repos":["koala73/worldmonitor","thesysdev/openui"]},{"name":"本地 AI 工作室","insight":"locally-uncensored 把聊天、图像与视频生成和编程 Agent 打包为桌面端本地 AI 工作室，与本地推理类项目共同指向本地优先的 AI 桌面应用。","repos":["PurpleDoubleD/locally-uncensored"]}],"unclassified":["andrewyng/openworker"]},"translated":14,"topicsCount":5,"archives":["2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-28","2026-11-29","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14"],"stats":{"count":15,"totalPeriod":82693,"langs":[["Python",7],["TypeScript",4],["C++",2],["Rust",1],["JavaScript",1]]},"concentration":{"total":82693,"top1":19830,"top1Pct":24,"top3Pct":46},"focusHits":12,"overlap":{"has":true,"weeklyDate":"2026-12-14","dailyDate":"2026-12-13","staleDays":1,"reliable":true,"weeklyCount":15,"dailyCount":12,"both":["mksglu/context-mode","koala73/worldmonitor"],"weeklyOnly":["magnitudedev/magnitude","langbot-app/LangBot","RinDig/icm-architect","BitterSecurity/Decepticon","jesdga95/basalt","stablyai/orca","Niko1221/Strata","PurpleDoubleD/locally-uncensored","thesysdev/openui","unslothai/unsloth","andrewyng/openworker","hindsightai/hindsight","forcedotcom/sf-skills"],"dailyOnly":["DietrichGebert/ponytail","cloudflare/security-audit-skill","twobirdsfly/Hentai-Park","KeygraphHQ/shannon","AlexsJones/llmfit","NousResearch/hermes-agent","shiyu-coder/Kronos","MervinPraison/PraisonAI","antoniaci/blackbird","abhinavxd/libredesk"],"jaccard":8},"diff":{"has":true,"entered":2,"exited":2,"movers":11,"enteredRows":[{"repo":"hindsightai/hindsight","url":"https://github.com/hindsightai/hindsight","lang":"Python","rank":14,"periodStars":7709},{"repo":"forcedotcom/sf-skills","url":"https://github.com/forcedotcom/sf-skills","lang":"Python","rank":15,"periodStars":404}],"exitedRows":[{"repo":"Infisical/infisical","url":"https://github.com/Infisical/infisical","lang":"TypeScript","rank":13,"periodStars":2254},{"repo":"jackwener/OpenCLI","url":"https://github.com/jackwener/OpenCLI","lang":"JavaScript","rank":15,"periodStars":1509}],"moverRows":[{"repo":"mksglu/context-mode","url":"https://github.com/mksglu/context-mode","lang":"JavaScript","from":4,"to":2,"delta":2},{"repo":"koala73/worldmonitor","url":"https://github.com/koala73/worldmonitor","lang":"TypeScript","from":9,"to":7,"delta":2},{"repo":"stablyai/orca","url":"https://github.com/stablyai/orca","lang":"TypeScript","from":10,"to":8,"delta":2},{"repo":"PurpleDoubleD/locally-uncensored","url":"https://github.com/PurpleDoubleD/locally-uncensored","lang":"TypeScript","from":12,"to":10,"delta":2},{"repo":"unslothai/unsloth","url":"https://github.com/unslothai/unsloth","lang":"Python","from":14,"to":12,"delta":2},{"repo":"BitterSecurity/Decepticon","url":"https://github.com/BitterSecurity/Decepticon","lang":"Python","from":6,"to":5,"delta":1},{"repo":"jesdga95/basalt","url":"https://github.com/jesdga95/basalt","lang":"C++","from":5,"to":6,"delta":-1},{"repo":"Niko1221/Strata","url":"https://github.com/Niko1221/Strata","lang":"C++","from":8,"to":9,"delta":-1},{"repo":"RinDig/icm-architect","url":"https://github.com/RinDig/icm-architect","lang":"Python","from":2,"to":4,"delta":-2},{"repo":"andrewyng/openworker","url":"https://github.com/andrewyng/openworker","lang":"Python","from":11,"to":13,"delta":-2},{"repo":"thesysdev/openui","url":"https://github.com/thesysdev/openui","lang":"TypeScript","from":7,"to":11,"delta":-4}],"prevDate":"2026-12-13"},"issues":[]};</script>
+<script>
+(function(){
+  var wkPrefix = '';
+  var root = document.getElementById('weekly-root');
+  if (!root) return;
+  var d = window.__WEEKLY_DATA__;
+  if (!d || !d.ok || !Array.isArray(d.rows) || !d.rows.length) {
+    root.innerHTML = '<div class="note warn"><b>待核实：</b>周榜数据未到位'
+      + (d && d.reason ? '（' + String(d.reason).replace(/</g,'&lt;') + '）' : '')
+      + '。数据源按「待核实」纪律留空，禁止编造。每日 21:45 同步。</div>';
+    return;
+  }
+  if (d.html) root.innerHTML = d.html.split('__WK_PREFIX__').join(wkPrefix);
+  if (!root.innerHTML.trim()) return;
+
+  // ---- 表头排序（仅周榜表格）----
+  var tbl = root.querySelector('.wk-tbl');
+  if (tbl && tbl.tHead) {
+    var tbody = tbl.tBodies[0], state = { col: -1, dir: 'asc' };
+    Array.prototype.forEach.call(tbl.tHead.rows[0].cells, function(th){
+      if (!th.dataset.sort) return;
+      th.tabIndex = 0;
+      function doSort(){
+        var col = th.cellIndex, type = th.dataset.sort;
+        state.dir = (state.col === col && state.dir === 'asc') ? 'desc' : 'asc';
+        state.col = col;
+        var rs = Array.prototype.slice.call(tbody.rows);
+        rs.sort(function(a,b){
+          var x = type === 'num'
+            ? (parseFloat(a.cells[col].dataset.v || a.cells[col].textContent.replace(/[^0-9.]/g,'')) || 0)
+            : a.cells[col].textContent.trim();
+          var y = type === 'num'
+            ? (parseFloat(b.cells[col].dataset.v || b.cells[col].textContent.replace(/[^0-9.]/g,'')) || 0)
+            : b.cells[col].textContent.trim();
+          return (x === y ? 0 : (x > y ? 1 : -1)) * (state.dir === 'asc' ? 1 : -1);
+        });
+        rs.forEach(function(r){ tbody.appendChild(r); });
+        Array.prototype.forEach.call(tbl.tHead.rows[0].cells, function(h){ h.removeAttribute('aria-sort'); });
+        th.setAttribute('aria-sort', state.dir === 'asc' ? 'ascending' : 'descending');
+      }
+      th.addEventListener('click', doSort);
+      th.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doSort(); } });
+    });
+  }
+  // ---- 语言条过滤（同时作用于表格与卡片）----
+  var bars = root.querySelectorAll('.wk-bar[data-lang]');
+  Array.prototype.forEach.call(bars, function(bar){
+    function apply(){
+      var lang = bar.dataset.lang, on = !bar.classList.contains('filter-on');
+      Array.prototype.forEach.call(bars, function(b){ b.classList.remove('filter-on'); });
+      if (on) bar.classList.add('filter-on');
+      Array.prototype.forEach.call(root.querySelectorAll('.wk-tbl tbody tr, .wk-card'), function(el){
+        el.style.display = (!on || el.dataset.lang === lang) ? '' : 'none';
+      });
+    }
+    bar.addEventListener('click', apply);
+    bar.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apply(); } });
+  });
+  // ---- 表格 / 卡片视图切换 ----
+  var btns = root.querySelectorAll('.wk-btn[data-view]');
+  Array.prototype.forEach.call(btns, function(btn){
+    btn.addEventListener('click', function(){
+      var v = btn.dataset.view;
+      Array.prototype.forEach.call(btns, function(b){ b.classList.toggle('on', b === btn); });
+      var t = root.querySelector('#wk-table-view'), c = root.querySelector('#wk-card-view');
+      if (t) t.hidden = v !== 'table';
+      if (c) c.hidden = v !== 'card';
+    });
+  });
+})();</script>
+</body></html>
